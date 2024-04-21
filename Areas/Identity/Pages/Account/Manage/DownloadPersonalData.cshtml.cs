@@ -63,7 +63,7 @@ namespace stranitza.Areas.Identity.Pages.Account.Manage
             {
                 Formatting = Formatting.Indented,
                 ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
-                NullValueHandling = NullValueHandling.Ignore,
+                NullValueHandling = NullValueHandling.Ignore
             };
 
             var personalDataJson = JsonConvert.SerializeObject(personalData, jsonSerializerSettings);

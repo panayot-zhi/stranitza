@@ -69,11 +69,11 @@ for details on configuring this project to bundle and minify static web assets. 
 }*/
 
 th.asc::after {
-    content: "\f0d7";    
+    content: "\f0d7";
 }
 
-th.desc::after {    
-    content: "\f0d8";    
+th.desc::after {
+    content: "\f0d8";
 }
 
 th.sortable::after {

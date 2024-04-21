@@ -99,8 +99,6 @@ namespace stranitza.Controllers
             return View("IssueNotFound");
         }
 
-#if DEBUG
-
         [StranitzaAuthorize(StranitzaRoles.Administrator, andAbove: false)]
         public async Task<IActionResult> Test(string id)
         {
@@ -176,8 +174,6 @@ namespace stranitza.Controllers
                 return StatusCode(500, $"Възникна грешка при изпращането на EMAIL. {ex.GatherInternals()} {ex}");
             }
         }
-
-#endif
 
         public IActionResult Email(string id, string data)
         {

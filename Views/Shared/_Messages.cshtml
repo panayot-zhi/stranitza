@@ -4,11 +4,19 @@
     $(document).ready(function() {
 
         var _modalMessage;
-        @{ var tempDataMessage = TempData?["ModalMessage"]; }
+        
+        @{
+            // Returns null if ViewContext is null
+            // ReSharper disable once ConstantConditionalAccessQualifier
+            var tempDataMessage = TempData?["ModalMessage"];
+        }
         @if (tempDataMessage != null)
         {
             @:var rawMessage = '@Html.Raw(tempDataMessage)';
             @:_modalMessage = JSON.parse(rawMessage);
+            
+            // Returns null if ViewContext is null
+            // ReSharper disable once ConstantConditionalAccessQualifier
             TempData?.Remove("ModalMessage");
         }
 

@@ -22,8 +22,7 @@ namespace stranitza.Areas.Identity.Pages.Account.Manage
         public AvatarModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            IConfiguration configuration,
-            IMailSender emailSender)
+            IConfiguration configuration)
         {
             _userManager = userManager;
             _signInManager = signInManager;
