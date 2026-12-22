@@ -104,7 +104,7 @@
         </div>
     </div>
 
-    <cache expires-after="@TimeSpan.FromMinutes(20)">
+    <cache expires-after="@TimeSpan.FromMinutes(20)" vary-by="@Model.Id">
         @{
             var suggestionsByOrigin = StatsService.GetPostsSuggestionsByOrigin(Model.Id);
         }

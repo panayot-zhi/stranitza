@@ -667,7 +667,7 @@ FROM
     StranitzaPosts x
 WHERE
     x.Id <> @postId AND
-    x.Origin LIKE '%@origin%'
+    INSTR(x.Origin, @origin) > 0
 ORDER BY
     rand()
 LIMIT
