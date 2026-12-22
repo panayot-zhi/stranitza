@@ -318,19 +318,18 @@ namespace stranitza.Services
             };
 
             var epages = _dbContext.StranitzaEPages.FromSqlRaw(Sql.GetEPagesSuggestionsByAuthor, parameters).Select(x =>
-                new StranitzaEPage()
+                new
                 {
-                    Id = x.Id,
-                    CategoryId = x.CategoryId,
-                    Title = x.Title,
-                    AuthorId = x.AuthorId,
-                    DateCreated = x.DateCreated
+                    x.Id,
+                    x.Title,
+                    CategoryName = x.Category.Name,
+                    x.DateCreated
 
                 }).ToList();
 
             return epages.OrderByDescending(x => x.DateCreated).Select(x => new SuggestionsViewModel()
             {
-                Content = $"<span class=\"epage-title\">{x.Title}</span><span class=\"epage-category\">{x.Category.Name}</span><span class=\"epage-date\">{x.DateCreated:d MMMM yyyy}</span>",
+                Content = $"<span class=\"epage-title\">{x.Title}</span><span class=\"epage-category\">{x.CategoryName}</span><span class=\"epage-date\">{x.DateCreated:d MMMM yyyy}</span>",
                 Href = _linkGenerator.GetPathByAction("Details", "EPages", new { id = x.Id }, 
                     PathString.Empty, FragmentString.Empty, new LinkOptions()
                     { LowercaseUrls = true })
