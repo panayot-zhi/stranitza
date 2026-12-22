@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Serilog;
+using Serilog.Settings.Configuration;
 using System.IO;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -95,8 +96,14 @@ namespace stranitza
 
         private static void ConfigureLogger(HostBuilderContext hostBuilderContext, LoggerConfiguration loggerConfiguration)
         {
+            // NOTE: Sinks cannot be discovered automatically when the application is published
+            // as a single file, so any sink used in appsettings.json must be listed here
+            var options = new ConfigurationReaderOptions(
+                typeof(ConsoleLoggerConfigurationExtensions).Assembly,
+                typeof(FileLoggerConfigurationExtensions).Assembly);
+
             // NOTE: Read configuration from appsettings.json
-            loggerConfiguration.ReadFrom.Configuration(hostBuilderContext.Configuration);
+            loggerConfiguration.ReadFrom.Configuration(hostBuilderContext.Configuration, options);
         }
     }
 }

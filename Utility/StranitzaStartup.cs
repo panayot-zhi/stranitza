@@ -11,7 +11,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
-using SixLabors.ImageSharp;
 using stranitza.Models.Database;
 using stranitza.Services;
 
