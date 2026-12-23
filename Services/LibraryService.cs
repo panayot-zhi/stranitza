@@ -17,10 +17,8 @@ using stranitza.Models.Database;
 using stranitza.Models.ViewModels;
 using stranitza.Utility;
 using Serilog;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 using stranitza.Repositories;
-using Image = SixLabors.ImageSharp.Image;
 
 namespace stranitza.Services
 {
@@ -560,14 +558,32 @@ thumb: {page.PageFile.ThumbPath}";
 
         public void CreateThumbPageFile(string filePath, string thumbPath)
         {
-            using (var image = Image.Load(filePath))
-            {
-                var width = 100;
-                var height = 150;
+            const int width = 100;
+            const int height = 150;
 
-                image.Mutate(x => x.Resize(width, height));
-                image.Save(thumbPath);
+            using var image = SKImage.FromEncodedData(filePath);
+            if (image == null)
+            {
+                throw new StranitzaException($"The file '{Path.GetFileName(filePath)}' is not a supported image.");
             }
+
+            using var surface = SKSurface.Create(new SKImageInfo(width, height));
+            surface.Canvas.Clear(SKColors.Transparent);
+            surface.Canvas.DrawImage(image, new SKRect(0, 0, width, height),
+                new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+
+            // NOTE: Skia encodes only these formats, everything else (gif, bmp) falls back to png
+            var format = Path.GetExtension(thumbPath).ToLowerInvariant() switch
+            {
+                ".jpg" or ".jpeg" => SKEncodedImageFormat.Jpeg,
+                ".webp" => SKEncodedImageFormat.Webp,
+                _ => SKEncodedImageFormat.Png
+            };
+
+            using var thumb = surface.Snapshot();
+            using var data = thumb.Encode(format, 80);
+            using var stream = File.Create(thumbPath);
+            data.SaveTo(stream);
         }
 
         public FileInfo CreateReducedPdfFile(StranitzaIssue issue)
